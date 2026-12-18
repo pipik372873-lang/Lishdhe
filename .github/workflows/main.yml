@@ -25,10 +25,10 @@ jobs:
           distribution: 'temurin'
 
       - name: Устанавливаем Flet
-        run: pip install flet
+        run: pip install --upgrade flet
 
       - name: Собираем 3pf APK
-        run: yes | flet build apk --project "3pf" --org "com.example.threepf"
+        run: yes | flet build apk --module-name "3pf" --project "3pf" --org "com.example.threepf"
 
       - name: Загружаем готовый APK
         uses: actions/upload-artifact@v4

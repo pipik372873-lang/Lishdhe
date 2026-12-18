@@ -18,17 +18,17 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Устанавливаем JDK 17 (нужен для сборки Android)
-        uses: actions/setup-java@v4
+      - name: Устанавливаем нужный Flutter 3.47.9
+        uses: subosito/flutter-action@v2
         with:
-          java-version: '17'
-          distribution: 'temurin'
+          flutter-version: '3.47.9'
+          cache: true
 
       - name: Устанавливаем Flet
         run: pip install --upgrade flet
 
       - name: Собираем 3pf APK
-        run: yes | flet build apk --module-name "3pf" --project "3pf" --org "com.example.threepf"
+        run: flet build apk --yes --verbose --module-name "3pf" --project "threepf" --product "3pf" --org "com.example.threepf"
 
       - name: Загружаем готовый APK
         uses: actions/upload-artifact@v4
